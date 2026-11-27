@@ -1,0 +1,915 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Sample Website for Local Businesses – LetsGrowWithUs</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Figtree:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f4f6f5;
+        --card: #fff;
+        --ink: #14231f;
+        --mute: #566660;
+        --brand: #14504a;
+        --gold: #f2a900;
+        --line: #d8e0dc;
+        color-scheme: light;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #0f1917;
+          --card: #172623;
+          --ink: #e9f1ee;
+          --mute: #9db1a9;
+          --line: #2b3d38;
+          color-scheme: dark;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #0f1917;
+        --card: #172623;
+        --ink: #e9f1ee;
+        --mute: #9db1a9;
+        --line: #2b3d38;
+        color-scheme: dark;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: inherit;
+      }
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          400 1rem/1.6 Figtree,
+          system-ui,
+          sans-serif;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: "Bricolage Grotesque", Figtree, system-ui, sans-serif;
+        line-height: 1.1;
+        margin: 0;
+      }
+      a {
+        color: inherit;
+      }
+      .wrap {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      .demo {
+        background: var(--gold);
+        color: #2a1d00;
+        padding: 10px 20px;
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+      .demo p {
+        margin: 0 0 8px;
+      }
+      .chips {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .chip {
+        border: 2px solid #2a1d00;
+        background: transparent;
+        color: #2a1d00;
+        border-radius: 99px;
+        padding: 5px 14px;
+        font:
+          600 0.9rem Figtree,
+          sans-serif;
+        cursor: pointer;
+      }
+      .chip[aria-pressed="true"] {
+        background: #2a1d00;
+        color: #fff;
+      }
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 0;
+        gap: 12px;
+      }
+      nav b {
+        font:
+          800 1.2rem "Bricolage Grotesque",
+          sans-serif;
+      }
+      nav div {
+        display: flex;
+        gap: 18px;
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
+      nav a {
+        text-decoration: none;
+      }
+      .hero {
+        padding: 30px 0 52px;
+      }
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 99px;
+        padding: 6px 14px;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #999;
+      }
+      .dot.open {
+        background: #2fa05b;
+        animation: pulse 1.8s ease-out 3;
+      }
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(47, 160, 91, 0.6);
+        }
+        100% {
+          box-shadow: 0 0 0 12px rgba(47, 160, 91, 0);
+        }
+      }
+      h1 {
+        font-weight: 800;
+        font-size: clamp(2.5rem, 9vw, 5.2rem);
+        letter-spacing: -0.03em;
+        margin: 22px 0 16px;
+        max-width: 13ch;
+      }
+      .lead {
+        font-size: 1.15rem;
+        color: var(--mute);
+        max-width: 46ch;
+        margin: 0 0 26px;
+      }
+      .btns {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .btn {
+        display: inline-block;
+        padding: 13px 22px;
+        border-radius: 10px;
+        font:
+          600 1rem Figtree,
+          sans-serif;
+        text-decoration: none;
+        border: 2px solid var(--mute);
+        cursor: pointer;
+        background: transparent;
+        color: var(--ink);
+      }
+      .btn.p {
+        background: var(--gold);
+        border-color: var(--gold);
+        color: #2a1d00;
+      }
+      .btn.b {
+        background: var(--brand);
+        border-color: var(--brand);
+        color: #fff;
+      }
+      :focus-visible {
+        outline: 3px solid var(--gold);
+        outline-offset: 2px;
+      }
+      section {
+        padding: 44px 0;
+        border-top: 1px solid var(--line);
+      }
+      h2 {
+        font-size: clamp(1.8rem, 5vw, 2.6rem);
+        margin-bottom: 20px;
+      }
+      .tabs {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 18px;
+      }
+      .tab {
+        background: transparent;
+        border: 1px solid var(--mute);
+        color: var(--ink);
+        padding: 8px 16px;
+        border-radius: 99px;
+        font:
+          600 0.95rem Figtree,
+          sans-serif;
+        cursor: pointer;
+      }
+      .tab[aria-pressed="true"] {
+        background: var(--brand);
+        border-color: var(--brand);
+        color: #fff;
+      }
+      .menu {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 14px;
+      }
+      .item {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 16px;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: flex-start;
+      }
+      .item h3 {
+        font-size: 1.1rem;
+        margin-bottom: 4px;
+      }
+      .item p {
+        margin: 0;
+        color: var(--mute);
+        font-size: 0.92rem;
+      }
+      .price {
+        font-weight: 600;
+        margin-top: 8px;
+        display: block;
+      }
+      .add {
+        flex: none;
+        min-width: 40px;
+        height: 40px;
+        border-radius: 20px;
+        border: 2px solid var(--mute);
+        background: transparent;
+        color: var(--ink);
+        font:
+          600 1.2rem Figtree,
+          sans-serif;
+        cursor: pointer;
+      }
+      .add:active {
+        background: var(--gold);
+        border-color: var(--gold);
+        color: #2a1d00;
+      }
+      .bar {
+        position: sticky;
+        bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+        margin-top: 22px;
+        background: var(--brand);
+        color: #fff;
+        border-radius: 14px;
+        padding: 12px 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        z-index: 5;
+      }
+      .bar .btn {
+        background: var(--gold);
+        border-color: var(--gold);
+        color: #2a1d00;
+        padding: 9px 18px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .co {
+        margin-top: 22px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 20px;
+      }
+      .co h3 {
+        font-size: 1.3rem;
+        margin-bottom: 12px;
+      }
+      .line {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .q button {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: 1px solid var(--mute);
+        background: transparent;
+        color: var(--ink);
+        cursor: pointer;
+        font-size: 1rem;
+      }
+      .q span {
+        display: inline-block;
+        min-width: 26px;
+        text-align: center;
+      }
+      .fld {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 12px;
+        margin: 16px 0;
+      }
+      label {
+        display: block;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+      input,
+      select,
+      textarea {
+        display: block;
+        width: 100%;
+        margin-top: 4px;
+        padding: 10px;
+        border: 1px solid var(--mute);
+        border-radius: 8px;
+        background: var(--bg);
+        color: var(--ink);
+        font: inherit;
+      }
+      .note {
+        color: var(--mute);
+        font-size: 0.85rem;
+        margin: 10px 0 0;
+      }
+      .info {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 20px;
+      }
+      .box {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 20px;
+      }
+      .box h3 {
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+      }
+      .box p {
+        margin: 0 0 12px;
+      }
+      .gal {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 12px;
+      }
+      .gal div {
+        aspect-ratio: 1;
+        border-radius: 12px;
+        display: flex;
+        align-items: flex-end;
+        padding: 12px;
+        font:
+          800 1.1rem "Bricolage Grotesque",
+          sans-serif;
+        color: #fff;
+      }
+      .gal div:nth-child(odd) {
+        background: var(--brand);
+      }
+      .gal div:nth-child(even) {
+        background: var(--gold);
+        color: #2a1d00;
+      }
+      footer {
+        padding: 30px 0 40px;
+        border-top: 1px solid var(--line);
+        color: var(--mute);
+        font-size: 0.9rem;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .dot.open {
+          animation: none;
+        }
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo">
+      <p>
+        This is a sample website made for you by LetsGrowWithUs. Pick a business
+        type to preview it:
+      </p>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="wrap">
+      <nav>
+        <b id="name"></b>
+        <div>
+          <a href="#menu" id="navmenu"></a><a href="#visit">Visit us</a
+          ><a href="#gallery">Gallery</a>
+        </div>
+      </nav>
+
+      <header class="hero">
+        <span class="status"
+          ><span class="dot" id="dot"></span><span id="stat"></span
+        ></span>
+        <h1 id="tag"></h1>
+        <p class="lead" id="lead"></p>
+        <div class="btns">
+          <a class="btn p" id="cta" href="#" target="_blank" rel="noopener"></a>
+          <a class="btn" href="tel:+918871644954">Call us</a>
+          <a class="btn" href="#menu" id="seemenu"></a>
+        </div>
+      </header>
+
+      <section id="menu">
+        <h2 id="mtitle"></h2>
+        <div class="tabs" id="tabs"></div>
+        <div class="menu" id="list"></div>
+
+        <div class="co" id="co" hidden>
+          <h3 id="cot"></h3>
+          <div id="lines"></div>
+          <div class="fld">
+            <label>Your name<input id="fn" autocomplete="name" /></label>
+            <label
+              >Phone number<input id="fp" type="tel" autocomplete="tel"
+            /></label>
+            <label>How would you like it?<select id="fm"></select></label>
+            <label id="addrw" hidden>Address<input id="fa" /></label>
+            <label
+              >Notes (optional)<input
+                id="fo"
+                placeholder="Less sugar, call before arriving…"
+            /></label>
+            <label
+              >Payment<select id="fpay">
+                <option value="pay">Pay with UPI</option>
+                <option value="later">Pay when I get it</option>
+              </select></label
+            >
+          </div>
+          <div class="btns">
+            <a class="btn p" id="send" href="#" target="_blank" rel="noopener"
+              >Send on WhatsApp</a
+            >
+            <a class="btn b" id="upi" href="#">Pay with UPI</a>
+          </div>
+          <p class="note">
+            The owner gets every detail in one WhatsApp message. The UPI ID here
+            is a demo and gets replaced with the owner’s own. No payment fees,
+            no commission.
+          </p>
+        </div>
+
+        <div class="bar" id="bar" hidden>
+          <span id="bartxt"></span>
+          <button class="btn" id="review">Review and send</button>
+        </div>
+      </section>
+
+      <section id="visit">
+        <h2>Visit us</h2>
+        <div class="info">
+          <div class="box">
+            <h3>Opening hours</h3>
+            <p id="hrs"></p>
+          </div>
+          <div class="box">
+            <h3>Find us</h3>
+            <p>12, Main Market Road, Your City<br />Opposite the bus stand</p>
+            <a
+              class="btn"
+              href="https://maps.google.com"
+              target="_blank"
+              rel="noopener"
+              >Open in Google Maps</a
+            >
+          </div>
+          <div class="box">
+            <h3>Today’s offer</h3>
+            <p id="offer"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="gallery">
+        <h2>Gallery</h2>
+        <div class="gal" id="gal"></div>
+      </section>
+
+      <footer>
+        © <span id="foot"></span> · Sample website by LetsGrowWithUs · You own
+        your website. No monthly fees from us.
+      </footer>
+    </div>
+
+    <script>
+      function P(s) {
+        return s.split(";").map(function (x) {
+          var a = x.split("|");
+          return [a[0], a[1], +a[2]];
+        });
+      }
+      var B = {
+        Café: {
+          n: "Chai & Chapter",
+          c: "#14504a",
+          g: "#f2a900",
+          t: "Slow chai. Strong coffee. Good company.",
+          l: "A neighbourhood café with fresh bakes, board games and a corner table with your name on it.",
+          h: [8, 22, "8:00 am", "10:00 pm"],
+          cta: "Reserve a table",
+          w: "Menu",
+          o: "order",
+          f: ["Dine-in", "Pickup", "Delivery"],
+          off: "Any coffee and a brownie for ₹199, every weekday from 3 to 6 pm.",
+          gal: [
+            "Fresh brews",
+            "Weekend brunch",
+            "Cozy corners",
+            "Live music nights",
+          ],
+          m: {
+            "Hot drinks": P(
+              "Masala chai|Ginger, cardamom, fresh milk|60;Filter coffee|Strong, sweet and frothy|80",
+            ),
+            "Cold drinks": P(
+              "Cold coffee|Blended with ice cream|130;Iced lemon tea|Fresh mint and lemon|90",
+            ),
+            Snacks: P(
+              "Paneer sandwich|Grilled, mint chutney|120;Loaded maggi|Veggies and cheese|110",
+            ),
+          },
+        },
+        Restaurant: {
+          n: "Spice Route Kitchen",
+          c: "#7b1e2e",
+          g: "#e8b04a",
+          t: "Home-style North Indian, cooked fresh.",
+          l: "Family dining, lunch thalis and tandoor specials. Table booking and home delivery available.",
+          h: [11, 23, "11:00 am", "11:00 pm"],
+          cta: "Book a table",
+          w: "Menu",
+          o: "order",
+          f: ["Dine-in", "Pickup", "Home delivery"],
+          off: "Free gulab jamun with every family thali on Sundays.",
+          gal: [
+            "Tandoor nights",
+            "Family tables",
+            "Chef’s specials",
+            "Festival menus",
+          ],
+          m: {
+            Starters: P(
+              "Paneer tikka|Charred in the tandoor|240;Hara bhara kebab|Spinach and peas|200",
+            ),
+            Mains: P(
+              "Dal makhani|Slow cooked overnight|260;Butter paneer|Creamy tomato gravy|290",
+            ),
+            "Breads and rice": P(
+              "Butter naan|Fresh from the tandoor|50;Veg biryani|With raita|220",
+            ),
+          },
+        },
+        Bakery: {
+          n: "Golden Crumb Bakery",
+          c: "#a8325e",
+          g: "#f4b6c2",
+          t: "Baked this morning. Made for your celebration.",
+          l: "Fresh cakes, pastries and breads. Custom birthday and anniversary cakes on order.",
+          h: [9, 21, "9:00 am", "9:00 pm"],
+          cta: "Order a custom cake",
+          w: "Menu",
+          o: "order",
+          f: ["Pickup", "Home delivery"],
+          off: "Order any cake a day ahead and get free candles and a message card.",
+          gal: ["Birthday cakes", "Fresh breads", "Pastries", "Wedding orders"],
+          m: {
+            Cakes: P(
+              "Chocolate truffle, 500 g|Rich and moist|550;Black forest, 500 g|Classic cream and cherry|480",
+            ),
+            Pastries: P(
+              "Pineapple pastry|Soft sponge, fresh cream|60;Dark chocolate pastry|Ganache layer|80",
+            ),
+            Breads: P(
+              "Multigrain loaf|Baked daily|70;Garlic bread|Butter and herbs|90",
+            ),
+          },
+        },
+        Grocery: {
+          n: "Sharma General Store",
+          c: "#1f5f8b",
+          g: "#ffd23f",
+          t: "Your daily groceries, delivered home.",
+          l: "Send your list on WhatsApp and get free delivery within 3 km on orders above ₹300.",
+          h: [7, 22, "7:00 am", "10:00 pm"],
+          cta: "Send your list",
+          w: "Products",
+          o: "order",
+          f: ["Pickup", "Home delivery"],
+          off: "Free delivery within 3 km on orders above ₹300.",
+          gal: [
+            "Fresh staples",
+            "Dairy and snacks",
+            "Household",
+            "Festival packs",
+          ],
+          m: {
+            Staples: P(
+              "Basmati rice, 5 kg|Long grain, aged|520;Toor dal, 1 kg|Cleaned and polished|165",
+            ),
+            "Dairy and snacks": P(
+              "Milk, 1 litre|Packed fresh|66;Biscuits family pack|Assorted|60",
+            ),
+            Household: P(
+              "Detergent, 1 kg|Machine and hand wash|110;Dishwash liquid|Lemon, 500 ml|105",
+            ),
+          },
+        },
+        Boutique: {
+          n: "Anaya Boutique",
+          c: "#3b3a7a",
+          g: "#e9b872",
+          t: "Everyday style. Festive favourites.",
+          l: "Handpicked kurtis, sarees and accessories. Order by WhatsApp and get it at your door.",
+          h: [10, 21, "10:00 am", "9:00 pm"],
+          cta: "Order on WhatsApp",
+          w: "Collection",
+          o: "order",
+          f: ["Pickup from store", "Home delivery"],
+          off: "₹200 off on your second piece. Show this website at the store.",
+          gal: ["New arrivals", "Festive wear", "Sarees", "Accessories"],
+          m: {
+            Kurtis: P(
+              "Cotton printed kurti|Sizes S to XXL|699;Rayon straight kurti|Sizes S to XXL|849",
+            ),
+            Sarees: P(
+              "Chanderi saree|With blouse piece|1999;Cotton silk saree|Festive border|1499",
+            ),
+            Accessories: P(
+              "Jhumka earrings|Oxidised silver look|249;Cotton dupatta|Assorted colours|399",
+            ),
+          },
+        },
+        Salon: {
+          n: "Glow Studio Salon",
+          c: "#0b6477",
+          g: "#f3c4a2",
+          t: "Look good. Feel better. Book in a minute.",
+          l: "Haircuts, skin care and bridal makeup. Book your slot on WhatsApp and skip the wait.",
+          h: [10, 20, "10:00 am", "8:00 pm"],
+          cta: "Book a slot",
+          w: "Services",
+          o: "booking",
+          f: ["At the salon", "Home visit"],
+          off: "20% off on facials for first-time visitors.",
+          gal: ["Hair styling", "Skin care", "Bridal looks", "Nail art"],
+          m: {
+            Hair: P(
+              "Haircut and styling|Wash included|400;Hair spa|Deep conditioning|900",
+            ),
+            Skin: P(
+              "Classic facial|Cleanse, scrub, mask|800;Threading and waxing|Face or full arms|250",
+            ),
+            "Bridal and nails": P(
+              "Bridal makeup|Trial included|9000;Gel manicure|Long lasting finish|700",
+            ),
+          },
+        },
+      };
+      var T = "Café",
+        cat,
+        cart = {},
+        UPI = "demo@upi";
+      function $(i) {
+        return document.getElementById(i);
+      }
+      function b() {
+        return B[T];
+      }
+      function wa(t) {
+        return "https://wa.me/918871644954?text=" + encodeURIComponent(t);
+      }
+      function setType(k) {
+        T = k;
+        cat = Object.keys(b().m)[0];
+        cart = {};
+        var x = b(),
+          r = document.documentElement.style;
+        r.setProperty("--brand", x.c);
+        r.setProperty("--gold", x.g);
+        document.title = x.n + " – Sample Website";
+        $("name").textContent = x.n;
+        $("foot").textContent = x.n;
+        $("tag").textContent = x.t;
+        $("lead").textContent = x.l;
+        $("cta").textContent = x.cta;
+        $("cta").href = wa("Hi, I would like to: " + x.cta.toLowerCase());
+        $("navmenu").textContent = x.w;
+        $("seemenu").textContent = "See " + x.w.toLowerCase();
+        $("mtitle").textContent = x.w;
+        $("hrs").innerHTML = "Every day<br>" + x.h[2] + " to " + x.h[3];
+        $("offer").textContent = x.off;
+        $("gal").innerHTML = x.gal
+          .map(function (g) {
+            return "<div>" + g + "</div>";
+          })
+          .join("");
+        $("fm").innerHTML = x.f
+          .map(function (f) {
+            return "<option>" + f + "</option>";
+          })
+          .join("");
+        $("upi").hidden = false;
+        chips();
+        tabs();
+        items();
+        cartUI();
+        status();
+      }
+      function chips() {
+        $("chips").innerHTML = "";
+        Object.keys(B).forEach(function (k) {
+          var c = document.createElement("button");
+          c.className = "chip";
+          c.textContent = k;
+          c.setAttribute("aria-pressed", k === T);
+          c.onclick = function () {
+            setType(k);
+          };
+          $("chips").appendChild(c);
+        });
+      }
+      function tabs() {
+        $("tabs").innerHTML = "";
+        Object.keys(b().m).forEach(function (k) {
+          var t = document.createElement("button");
+          t.className = "tab";
+          t.textContent = k;
+          t.setAttribute("aria-pressed", k === cat);
+          t.onclick = function () {
+            cat = k;
+            tabs();
+            items();
+          };
+          $("tabs").appendChild(t);
+        });
+      }
+      function items() {
+        $("list").innerHTML = "";
+        b().m[cat].forEach(function (i) {
+          var d = document.createElement("div");
+          d.className = "item";
+          d.innerHTML =
+            "<div><h3>" +
+            i[0] +
+            "</h3><p>" +
+            i[1] +
+            "</p><span class='price'>₹" +
+            i[2] +
+            "</span></div>";
+          var a = document.createElement("button");
+          a.className = "add";
+          a.textContent = "Add";
+          a.setAttribute("aria-label", "Add " + i[0]);
+          a.onclick = function () {
+            cart[i[0]] = cart[i[0]] || { q: 0, p: i[2] };
+            cart[i[0]].q++;
+            cartUI();
+          };
+          d.appendChild(a);
+          $("list").appendChild(d);
+        });
+      }
+      function totals() {
+        var n = 0,
+          t = 0;
+        for (var k in cart) {
+          n += cart[k].q;
+          t += cart[k].q * cart[k].p;
+        }
+        return [n, t];
+      }
+      function cartUI() {
+        var s = totals(),
+          o = b().o;
+        $("bar").hidden = !s[0];
+        if (!s[0]) $("co").hidden = true;
+        $("bartxt").textContent =
+          s[0] + " item" + (s[0] > 1 ? "s" : "") + " · ₹" + s[1];
+        $("cot").textContent = "Your " + o;
+        $("lines").innerHTML = "";
+        Object.keys(cart).forEach(function (k) {
+          var d = document.createElement("div");
+          d.className = "line";
+          d.innerHTML =
+            "<span>" +
+            k +
+            " · ₹" +
+            cart[k].p * cart[k].q +
+            "</span><span class='q'><button aria-label='Remove one'>−</button><span>" +
+            cart[k].q +
+            "</span><button aria-label='Add one'>+</button></span>";
+          var bt = d.getElementsByTagName("button");
+          bt[0].onclick = function () {
+            if (--cart[k].q < 1) delete cart[k];
+            cartUI();
+          };
+          bt[1].onclick = function () {
+            cart[k].q++;
+            cartUI();
+          };
+          $("lines").appendChild(d);
+        });
+        links();
+      }
+      function links() {
+        var s = totals(),
+          o = b().o,
+          L = [],
+          m = $("fm").value || "",
+          pay = $("fpay").value;
+        for (var k in cart) L.push(cart[k].q + " x " + k);
+        $("addrw").hidden = !/delivery|visit/i.test(m);
+        var t =
+          "Hi, new " +
+          o +
+          " from the website:\n" +
+          L.join("\n") +
+          "\nTotal: Rs " +
+          s[1] +
+          "\nName: " +
+          $("fn").value +
+          "\nPhone: " +
+          $("fp").value +
+          "\nType: " +
+          m;
+        if (!$("addrw").hidden) t += "\nAddress: " + $("fa").value;
+        if ($("fo").value) t += "\nNotes: " + $("fo").value;
+        t += "\nPayment: " + (pay === "pay" ? "UPI" : "Pay later");
+        $("send").href = wa(t);
+        $("upi").hidden = pay !== "pay";
+        $("upi").href =
+          "upi://pay?pa=" +
+          UPI +
+          "&pn=" +
+          encodeURIComponent(b().n) +
+          "&am=" +
+          s[1] +
+          "&cu=INR";
+      }
+      function status() {
+        var d = new Date(),
+          m = d.getHours() * 60 + d.getMinutes(),
+          h = b().h,
+          on = m >= h[0] * 60 && m < h[1] * 60;
+        $("dot").className = "dot" + (on ? " open" : "");
+        $("stat").textContent = on
+          ? "Open now · closes " + h[3]
+          : "Closed now · opens " + h[2];
+      }
+      $("review").onclick = function () {
+        $("co").hidden = false;
+        $("co").scrollIntoView({ behavior: "smooth", block: "start" });
+      };
+      ["fn", "fp", "fm", "fa", "fo", "fpay"].forEach(function (i) {
+        $(i).addEventListener("input", links);
+      });
+      setType("Café");
+    </script>
+  </body>
+</html>
